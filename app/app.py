@@ -32,7 +32,7 @@ from predict import predict
 
 
 # ===== Requirement 1: Explain what the app predicts =====
-st.title("Iris Species Predictor")
+st.title("Test title")
 st.write(
     "Enter the four measurements of an iris flower (in centimeters) and "
     "click **Predict** to see which species the trained model predicts: "
