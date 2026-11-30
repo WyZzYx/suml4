@@ -13,7 +13,18 @@
 # Run from the project root with:
 #   streamlit run app/app.py
 
+import sys
+
 import streamlit as st
+from streamlit import runtime
+
+# If this file was started as a plain script ("python app/app.py", or the Run
+# button in an IDE), restart it through Streamlit so the web app actually opens.
+if __name__ == "__main__" and not runtime.exists():
+    from streamlit.web import cli as stcli
+
+    sys.argv = ["streamlit", "run", __file__, *sys.argv[1:]]
+    sys.exit(stcli.main())
 
 # When Streamlit runs "app/app.py", the app/ folder is on the import path,
 # so we can import our prediction helper directly.
