@@ -1,3 +1,6 @@
 # Packages needed to run the tests (not installed in the Docker image)
 -r requirements.txt
 pytest==9.2.0
+
+# MLflow is for training only (the Streamlit app / Docker image does not need it)
+mlflow==3.18.1

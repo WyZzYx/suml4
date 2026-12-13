@@ -69,14 +69,14 @@ print()
 # ---------- Step 6: Save the trained model ----------
 # joblib.dump writes the trained model (with its learned parameters) to a file,
 # so we do not need to train it again later.
-joblib.dump(model, "model.joblib")
-print("Model saved to model.joblib")
+joblib.dump(model, "app/model.joblib")
+print("Model saved to app/model.joblib")
 print()
 
 
 # ---------- Step 7: Load and reuse the model ----------
 # joblib.load reads the model back. No fit() is needed because it is already trained.
-loaded_model = joblib.load("model.joblib")
+loaded_model = joblib.load("app/model.joblib")
 
 y_pred_loaded = loaded_model.predict(X_test)
 loaded_accuracy = accuracy_score(y_test, y_pred_loaded)
