@@ -1,0 +1,16 @@
+{
+  "best_model": "SVM",
+  "metrics": {
+    "accuracy": 0.9667,
+    "f1_macro": 0.9666,
+    "precision_macro": 0.9697,
+    "recall_macro": 0.9667,
+    "roc_auc_ovr_macro": 0.9967
+  },
+  "mlflow_run_id": "508de27f700b42d8b70970f7b49ff584",
+  "version": "v1.0.0",
+  "registered_model": "IrisModel",
+  "registry_version": 2,
+  "experiment": "iris-model-zoo",
+  "eval_split": "validation"
+}
