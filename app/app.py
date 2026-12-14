@@ -9,11 +9,14 @@
 #   3. Provide a Predict button.
 #   4. Call predict(features) when the button is clicked.
 #   5. Display the predicted species clearly.
+#   6. Show which model is running (version, MLflow run, metrics) in a footer.
 #
 # Run from the project root with:
 #   streamlit run app/app.py
 
+import json
 import sys
+from pathlib import Path
 
 import streamlit as st
 from streamlit import runtime
@@ -32,7 +35,7 @@ from predict import predict
 
 
 # ===== Requirement 1: Explain what the app predicts =====
-st.title("Test title")
+st.title("Iris Species Classifier")
 st.write(
     "Enter the four measurements of an iris flower (in centimeters) and "
     "click **Predict** to see which species the trained model predicts: "
@@ -63,3 +66,26 @@ if st.button("Predict"):
     # ===== Requirement 5: Display the predicted species clearly =====
     st.success(f"Predicted species: **{species}**")
     st.caption(f"Input features (training order): {features}")
+
+
+# ===== Requirement 6: Footer with model metadata and a link to MLflow =====
+# model_meta.json is written by train_model.py; here we only READ it (no retraining).
+st.divider()
+try:
+    meta = json.loads((Path(__file__).parent / "model_meta.json").read_text())
+    st.caption(
+        f"**Project version:** {meta['version']} · "
+        f"**Best model:** {meta['best_model']} · "
+        f"**MLflow run ID:** `{meta['mlflow_run_id']}`  \n"
+        f"**Accuracy:** {meta['metrics']['accuracy']:.3f} · "
+        f"**F1 (macro):** {meta['metrics']['f1_macro']:.3f}"
+        + (
+            f" · **{meta['registered_model']} registry version:** {meta['registry_version']}"
+            if "registry_version" in meta
+            else ""
+        )
+    )
+except (OSError, ValueError, KeyError):
+    st.caption("Model metadata is not available.")
+# 127.0.0.1, not localhost: on macOS, AirPlay owns localhost:5000 and answers 403.
+st.markdown("[Open MLflow UI](http://127.0.0.1:5000)")

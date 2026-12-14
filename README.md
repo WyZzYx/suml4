@@ -2,8 +2,8 @@
 
 A small three-part machine learning project using the Iris dataset.
 
-- **Delivery 1** — `train_model.py`: train a classifier, evaluate it, and save it as `model.joblib`.
-- **Delivery 2** — `app/`: a Streamlit web app that loads `model.joblib` and predicts the species from four measurements.
+- **Delivery 1** — `train_model.py`: train a classifier, evaluate it, and save it as `app/model.joblib`.
+- **Delivery 2** — `app/`: a Streamlit web app that loads `app/model.joblib` and predicts the species from four measurements.
 - **Delivery 3** — `Dockerfile`: package the app, its pinned packages, and the model into a Docker image.
 
 ## Project structure
@@ -11,8 +11,8 @@ A small three-part machine learning project using the Iris dataset.
 ```
 suml/
 ├── train_model.py      # Delivery 1: train, evaluate, save the model
-├── model.joblib        # the trained model
 ├── app/
+│   ├── model.joblib    # the trained model
 │   ├── predict.py      # loads the model, defines predict(features)
 │   └── app.py          # Streamlit interface
 ├── requirements.txt    # pinned package versions
@@ -32,7 +32,7 @@ python3 -m venv .venv
 
 ## Run locally
 
-**1. Train the model** (creates `model.joblib`):
+**1. Train the model** (creates `app/model.joblib`):
 
 ```bash
 .venv/bin/python train_model.py
@@ -67,8 +67,8 @@ docker run -p 8501:8501 iris-streamlit
 
 Then open **http://localhost:8501**. Stop with `Ctrl+C`.
 
-The image holds Python 3.12, the packages from `requirements.txt`, `app/`, and `model.joblib`.
-It does not train the model — `model.joblib` must exist before you build.
+The image holds Python 3.12, the packages from `requirements.txt`, `app/` (including `app/model.joblib`).
+It does not train the model — `app/model.joblib` must exist before you build.
 
 > After editing any project file, run step 1 again — a running container keeps the old code.
 > If port 8501 is busy, find the old container with `docker ps` and stop it with `docker stop <id>`.

@@ -17,10 +17,10 @@ from sklearn.datasets import load_iris
 # ===== Requirement 1: Locate and load model.joblib =====
 
 # -- Locate -- (done here, done how:)
-# model.joblib sits in the project root, which is the PARENT of this app/ folder.
+# model.joblib sits in this app/ folder, right next to predict.py.
 # We build the path relative to THIS file (__file__), not the current working
 # directory, so the model is found no matter which folder the app is launched from.
-MODEL_PATH = Path(__file__).resolve().parent.parent / "model.joblib"
+MODEL_PATH = Path(__file__).resolve().parent / "model.joblib"
 
 # -- Load -- (done here, done how:)
 # joblib.load reads the trained classifier back from disk. It keeps the fitted
